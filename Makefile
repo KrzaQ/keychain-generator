@@ -1,4 +1,4 @@
-.PHONY: run interactive install clean fonts list-fonts
+.PHONY: run interactive install clean fonts list-fonts web web-dev web-install web-build
 
 TEXT ?= "Hello"
 
@@ -31,3 +31,17 @@ fonts:
 	curl -sL "$$BASE/germaniaone/GermaniaOne-Regular.ttf" -o src/gen_keychain/fonts/GermaniaOne-Regular.ttf; \
 	curl -sL "$$BASE/cinzeldecorative/OFL.txt" -o src/gen_keychain/fonts/OFL.txt
 	@echo "Done."
+
+web:
+	uv run gen-keychain --web
+
+web-dev:
+	@trap 'kill 0' EXIT; \
+	uv run gen-keychain --web --host 0.0.0.0 --port 34720 & \
+	cd web && npx vite --host 0.0.0.0
+
+web-install:
+	cd web && npm install
+
+web-build:
+	cd web && npm run build

@@ -8,3 +8,5 @@ build/
 .idea/
 *.3mf
 *.stl
+web/node_modules/
+web/dist/

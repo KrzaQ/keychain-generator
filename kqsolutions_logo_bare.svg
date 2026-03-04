@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="100%"
+   height="100%"
+   viewBox="0 0 2481 2142"
+   version="1.1"
+   xml:space="preserve"
+   style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:1.41421;"
+   id="svg6"
+   sodipodi:docname="kqsolutions_logo - Copy.svg"
+   inkscape:version="1.3.1 (91b66b0783, 2023-11-16)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+   id="namedview6"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="false"
+   inkscape:zoom="0.43837535"
+   inkscape:cx="1035.6422"
+   inkscape:cy="995.72204"
+   inkscape:window-width="1920"
+   inkscape:window-height="1177"
+   inkscape:window-x="1916"
+   inkscape:window-y="1197"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="g3" />
+    <g
+   transform="matrix(1,0,0,1,0,-738.189)"
+   id="g3">
+        <g
+   transform="matrix(20.8175,0,0,20.8175,-22865,-27101.3)"
+   id="g1">
+            <path
+   style="fill:url(#_Linear1);"
+   d="m 1098.35,1337.31 h 12.35 v 63.61 h -12.35 z"
+   id="path7" /><path
+   style="fill:url(#_Linear1);"
+   d="m 1110.7,1369.12 27.36,-31.81 h 15.83 l -27.36,31.81 27.36,31.8 h -15.83 z"
+   id="path1" />
+        </g>
+        <g
+   transform="matrix(20.8175,0,0,20.8175,-22896.2,-27101.3)"
+   id="g2">
+            <path
+   d="M1155.39,1337.31L1219,1337.31L1219,1414.85L1187.19,1400.92L1155.39,1400.92L1155.39,1337.31ZM1167.73,1349.65L1206.66,1349.65L1206.66,1397.11L1187.19,1388.59L1167.73,1388.59L1167.73,1349.65Z"
+   style="fill:url(#_Linear2);"
+   id="path2" />
+        </g>
+    </g>
+    <defs
+   id="defs6">
+        <linearGradient
+   id="_Linear1"
+   x1="0"
+   y1="0"
+   x2="1"
+   y2="0"
+   gradientUnits="userSpaceOnUse"
+   gradientTransform="matrix(17.6586,61.4782,-61.4782,17.6586,1168.04,1339.44)"><stop
+     offset="0"
+     style="stop-color:rgb(239,118,37);stop-opacity:1"
+     id="stop3" /><stop
+     offset="1"
+     style="stop-color:rgb(237,34,34);stop-opacity:1"
+     id="stop4" /></linearGradient>
+        <linearGradient
+   id="_Linear2"
+   x1="0"
+   y1="0"
+   x2="1"
+   y2="0"
+   gradientUnits="userSpaceOnUse"
+   gradientTransform="matrix(17.6586,61.4782,-61.4782,17.6586,1169.54,1339.44)"><stop
+     offset="0"
+     style="stop-color:rgb(239,118,37);stop-opacity:1"
+     id="stop5" /><stop
+     offset="1"
+     style="stop-color:rgb(237,34,34);stop-opacity:1"
+     id="stop6" /></linearGradient>
+    </defs>
+</svg>

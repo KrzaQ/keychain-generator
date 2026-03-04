@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import io
+import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
 import zipfile
@@ -107,41 +110,18 @@ def _build_model_settings(
     return b'<?xml version="1.0" encoding="UTF-8"?>\n' + tostring(config)
 
 
-def _inject_bambu_metadata(
-    output_path: str,
-    composite_id: int,
-    base_ids: list[int],
-    text_ids: list[int],
-) -> None:
-    """Inject Bambu Studio metadata into an existing 3MF file.
-
-    Adds model_settings.config with per-part extruder assignments
-    and BambuStudio version metadata.
-    """
-    import tempfile
-    import shutil
-
-    settings_xml = _build_model_settings(composite_id, base_ids, text_ids)
-
-    # Copy existing 3MF and add metadata files
-    tmp = tempfile.mktemp(suffix=".3mf")
-    shutil.copy2(output_path, tmp)
-
-    with zipfile.ZipFile(tmp, "r") as zin, zipfile.ZipFile(output_path, "w") as zout:
-        for item in zin.infolist():
-            zout.writestr(item, zin.read(item.filename))
-        zout.writestr("Metadata/model_settings.config", settings_xml)
-
-    Path(tmp).unlink()
+@dataclass
+class _ModelInfo:
+    """Intermediate result from building a 3MF model."""
+    model: object
+    composite_id: int
+    base_ids: list[int]
+    text_ids: list[int]
+    has_text: bool
 
 
-def _export_3mf(result: KeychainResult, output_path: str) -> None:
-    """Export as multi-material 3MF with Bambu Studio compatibility.
-
-    Builds a composite object with base and text as components, each
-    assigned to a different material via both standard 3MF BaseMaterialGroup
-    and Bambu Studio's proprietary model_settings.config.
-    """
+def _build_3mf_model(result: KeychainResult) -> _ModelInfo:
+    """Tessellate geometry and build a lib3mf model (shared by file and bytes export)."""
     identity = _identity_transform()
 
     # Tessellate base and text separately
@@ -186,12 +166,63 @@ def _export_3mf(result: KeychainResult, output_path: str) -> None:
     # Single build item
     model.AddBuildItem(composite, identity)
 
-    # Write base 3MF
-    model.QueryWriter("3mf").WriteToFile(output_path)
+    return _ModelInfo(
+        model=model,
+        composite_id=composite_id,
+        base_ids=base_ids,
+        text_ids=text_ids,
+        has_text=has_text,
+    )
 
-    # Inject Bambu Studio metadata
-    if has_text:
-        _inject_bambu_metadata(output_path, composite_id, base_ids, text_ids)
+
+def _inject_bambu_metadata(
+    output_path: str,
+    composite_id: int,
+    base_ids: list[int],
+    text_ids: list[int],
+) -> None:
+    """Inject Bambu Studio metadata into an existing 3MF file on disk."""
+    import shutil
+
+    settings_xml = _build_model_settings(composite_id, base_ids, text_ids)
+
+    tmp = tempfile.mktemp(suffix=".3mf")
+    shutil.copy2(output_path, tmp)
+
+    with zipfile.ZipFile(tmp, "r") as zin, zipfile.ZipFile(output_path, "w") as zout:
+        for item in zin.infolist():
+            zout.writestr(item, zin.read(item.filename))
+        zout.writestr("Metadata/model_settings.config", settings_xml)
+
+    Path(tmp).unlink()
+
+
+def _inject_bambu_metadata_bytes(
+    data: bytes,
+    composite_id: int,
+    base_ids: list[int],
+    text_ids: list[int],
+) -> bytes:
+    """Inject Bambu Studio metadata into 3MF bytes in memory."""
+    settings_xml = _build_model_settings(composite_id, base_ids, text_ids)
+
+    src = io.BytesIO(data)
+    dst = io.BytesIO()
+    with zipfile.ZipFile(src, "r") as zin, zipfile.ZipFile(dst, "w") as zout:
+        for item in zin.infolist():
+            zout.writestr(item, zin.read(item.filename))
+        zout.writestr("Metadata/model_settings.config", settings_xml)
+    return dst.getvalue()
+
+
+# --- File-based export (existing API) ---
+
+def _export_3mf(result: KeychainResult, output_path: str) -> None:
+    """Export as multi-material 3MF with Bambu Studio compatibility."""
+    info = _build_3mf_model(result)
+    info.model.QueryWriter("3mf").WriteToFile(output_path)
+    if info.has_text:
+        _inject_bambu_metadata(output_path, info.composite_id, info.base_ids, info.text_ids)
 
 
 def _export_stl(result: KeychainResult, output_path: str) -> None:
@@ -212,3 +243,41 @@ def export_keychain(result: KeychainResult, output_path: str) -> None:
         _export_3mf(result, output_path)
     else:
         _export_stl(result, output_path)
+
+
+# --- Bytes-based export (for web API) ---
+
+def _export_3mf_bytes(result: KeychainResult) -> bytes:
+    """Export as multi-material 3MF and return bytes."""
+    info = _build_3mf_model(result)
+    buffer = info.model.QueryWriter("3mf").WriteToBuffer()
+    data = bytes(buffer)
+    if info.has_text:
+        data = _inject_bambu_metadata_bytes(data, info.composite_id, info.base_ids, info.text_ids)
+    return data
+
+
+def _export_stl_bytes(result: KeychainResult) -> bytes:
+    """Export as STL and return bytes via tempfile."""
+    mesher = Mesher()
+    result.base_solid.label = "base"
+    mesher.add_shape(result.base_solid, part_number="base")
+    with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as tmp:
+        tmp_path = tmp.name
+    try:
+        mesher.write(tmp_path)
+        return Path(tmp_path).read_bytes()
+    finally:
+        Path(tmp_path).unlink(missing_ok=True)
+
+
+def export_keychain_bytes(result: KeychainResult, fmt: str = "3mf") -> bytes:
+    """Export a KeychainResult and return file bytes.
+
+    Args:
+        result: The keychain geometry result.
+        fmt: Output format, either "3mf" or "stl".
+    """
+    if fmt == "3mf":
+        return _export_3mf_bytes(result)
+    return _export_stl_bytes(result)

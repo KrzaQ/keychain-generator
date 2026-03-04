@@ -88,10 +88,16 @@ def _print_fonts() -> None:
 @click.option("-d", "--defaults", "defaults_file", default=None, help="YAML defaults file")
 @click.option("--list-fonts", is_flag=True, help="List available fonts and exit")
 @click.option("--interactive", is_flag=True, help="Interactive mode with guided prompts")
+@click.option("--web", is_flag=True, help="Launch web UI server")
+@click.option("--host", default="127.0.0.1", help="Web server host (default: 127.0.0.1)")
+@click.option("--port", type=int, default=34720, help="Web server port (default: 34720)")
 def main(
     text: str | None,
     list_fonts: bool,
     interactive: bool,
+    web: bool,
+    host: str,
+    port: int,
     defaults_file: str | None,
     output: str | None,
     **cli_opts,
@@ -99,6 +105,13 @@ def main(
     """Generate a multi-material 3MF keychain with TEXT."""
     if list_fonts:
         _print_fonts()
+        return
+
+    if web:
+        from gen_keychain.server import create_app
+
+        app = create_app()
+        app.run(host=host, port=port, debug=True)
         return
 
     if interactive:
