@@ -5,7 +5,7 @@
       <h1 class="text-xl font-bold">Keychain Generator</h1>
     </header>
 
-    <main class="max-w-3xl mx-auto p-6 space-y-6">
+    <main class="max-w-6xl mx-auto p-6 space-y-6">
       <!-- Text input -->
       <div>
         <label class="block text-sm text-gray-400 mb-2">Text</label>
