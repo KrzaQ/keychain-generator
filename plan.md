@@ -27,19 +27,13 @@
 - [x] STL export supported (single material fallback)
 - [x] Verified in Bambu Studio — base=extruder 1, text=extruder 2
 
-## Phase 5: CLI Interface & Configuration
-- [ ] argparse/click CLI with all parameters:
-  - `text` (required), `font`, `font_size` (optional, auto if omitted)
-  - `style` (raised/engraved/inlay), `inlay_depth`
-  - `border_x`, `border_y`, `plate_thickness`, `corner_radius`
-  - `hole_edge`, `hole_diameter`
-  - `output` path
-- [ ] Defaults file support: `-d defaults.yaml` loads parameter defaults
+## Phase 5: CLI Interface & Configuration ✓
+- [x] Click CLI with all KeychainParams fields as options (all default=None for merging)
+- [x] Defaults file support: `-d defaults.yaml` loads parameter defaults
   - Priority: CLI flags > defaults.yaml > built-in defaults
   - Two memorable flags: `-d` (defaults file), `-o` (output path)
-  - All other params available as flags for one-off overrides
-- [ ] Sensible built-in defaults for everything except text
-- [ ] List available bundled fonts
+- [x] Sensible built-in defaults for everything except text
+- [x] `--list-fonts` flag prints available bundled fonts and exits
 
 ## Phase 6: Interactive Mode
 - [ ] `make interactive` target (or `uv run gen_keychain --interactive`)
