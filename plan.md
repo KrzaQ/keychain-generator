@@ -19,10 +19,11 @@
 - [x] All 6 bundled fonts verified working
 - [x] Font resolution helper (`config.resolve_font`)
 
-## Phase 4: Multi-Material 3MF Export
-- [ ] Use lib3mf to package two bodies with distinct material IDs
-- [ ] Verify output loads correctly in PrusaSlicer / Bambu Studio
-- [ ] Fallback: also support STL export (single material, for engraved/raised)
+## Phase 4: Multi-Material 3MF Export ✓
+- [x] Mesher tessellates geometry, lib3mf injects BaseMaterialGroup with per-object material assignment
+- [x] 3MF contains separate base/text objects with distinct `pid`/`pindex` references
+- [x] STL export supported (single material fallback)
+- [ ] Verify output loads correctly in PrusaSlicer / Bambu Studio (manual step)
 
 ## Phase 5: CLI Interface & Configuration
 - [ ] argparse/click CLI with all parameters:
