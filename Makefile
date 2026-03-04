@@ -62,3 +62,5 @@ web-install:
 
 web-build:
 	cd web && npm run build
+
+-include Makefile.local

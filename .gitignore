@@ -10,3 +10,4 @@ build/
 *.stl
 web/node_modules/
 web/dist/
+Makefile.local
