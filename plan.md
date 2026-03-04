@@ -41,11 +41,36 @@
 - [x] Tweak-and-regenerate loop with menu (change text/font/style/output, adjust geometry sub-menu, regenerate)
 - [x] Geometry sub-menu shows all numeric params with current values
 
-## Phase 7: Polish
+## Phase 7: Web UI — Backend + Scaffold
+- [ ] Flask backend (`src/gen_keychain/server.py`)
+  - `GET /api/fonts` — list available fonts
+  - `GET /api/fonts/<name>.ttf` — serve bundled TTF files for `@font-face`
+  - `POST /api/generate` — build keychain from params, return 3MF/STL
+  - Serve Vue `dist/` as static files in production
+- [ ] Vue 3 + Vite + Tailwind + Pinia scaffold (`web/`)
+  - Basic layout with KQ logo (`kqsolutions_logo_bare.svg`)
+  - Vite dev proxy to Flask
+- [ ] `--web` CLI flag and `make web` Makefile target
+- [ ] Verify roundtrip: font list loads, generate returns a file
+
+## Phase 8: Web UI — Font Preview & Parameter Form
+- [ ] `@font-face` loading of all bundled fonts from `/api/fonts/<name>.ttf`
+- [ ] Font preview grid: user's text rendered in every font, click to select
+- [ ] Style picker (inlay/raised/engraved)
+- [ ] Geometry parameter form (borders, thickness, hole, corner radius, inlay depth)
+- [ ] Output format selector (3MF/STL)
+- [ ] Generate button → POST to `/api/generate` → file download
+
+## Phase 9: Web UI — Polish
+- [ ] Responsive layout (mobile + desktop)
+- [ ] Loading states and error handling
+- [ ] Dark theme (consistent with KQ branding)
+
+## Phase 10: Polish
 - [ ] Test with various text lengths (single char, long strings, newlines)
 - [ ] Validate 3MF files (lib3mf validator + slicer import)
+- [ ] Add more blocky/print-friendly fonts (fancy fonts lose detail at small sizes)
 - [ ] README with usage examples
-- [ ] Consider: preview mode (render PNG of the keychain)
 
 ## Resolved Questions
 - CadQuery vs build123d → **build123d** (better TTF text support, modern API, RectangleRounded primitive)
