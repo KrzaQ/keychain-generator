@@ -20,10 +20,12 @@
 - [x] Font resolution helper (`config.resolve_font`)
 
 ## Phase 4: Multi-Material 3MF Export ✓
-- [x] Mesher tessellates geometry, lib3mf injects BaseMaterialGroup with per-object material assignment
-- [x] 3MF contains separate base/text objects with distinct `pid`/`pindex` references
+- [x] Mesher tessellates geometry, lib3mf builds component-based 3MF structure
+- [x] Standard 3MF: BaseMaterialGroup with per-object `pid`/`pindex` (PrusaSlicer/Orca)
+- [x] Bambu Studio: proprietary `model_settings.config` with per-part extruder assignment
+- [x] Part IDs in model_settings match mesh object resource IDs in the 3MF
 - [x] STL export supported (single material fallback)
-- [ ] Verify output loads correctly in PrusaSlicer / Bambu Studio (manual step)
+- [x] Verified in Bambu Studio — base=extruder 1, text=extruder 2
 
 ## Phase 5: CLI Interface & Configuration
 - [ ] argparse/click CLI with all parameters:
@@ -55,3 +57,4 @@
 - CadQuery vs build123d → **build123d** (better TTF text support, modern API, RectangleRounded primitive)
 - Font bundle → 6 OFL fonts: Cinzel Decorative (Regular+Bold), MedievalSharp, Pirata One, UnifrakturCook, Germania One
 - lib3mf Python bindings → **mature** (v2.5.0, pip-installable, multi-material support via BaseMaterialGroup)
+- Bambu Studio 3MF compat → ignores standard BaseMaterialGroup; uses proprietary `Metadata/model_settings.config` with per-part `<metadata key="extruder" value="N"/>` for filament assignment

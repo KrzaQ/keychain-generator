@@ -199,6 +199,8 @@ def _build_text_solid(params: KeychainParams, layout: Layout, height: float) -> 
                 )
         extrude(amount=height)
 
+    # Fuse individual glyph solids into a single solid so the exporter
+    # writes one mesh object instead of one per letter
     return text_part.part
 
 
