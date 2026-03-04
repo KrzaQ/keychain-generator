@@ -210,14 +210,35 @@ def build_keychain(params: KeychainParams) -> KeychainResult:
     inlay_depth = params.inlay_depth or params.plate_thickness
 
     if params.style == "inlay":
-        # Base: plate with text-shaped holes
-        with BuildPart() as base_part:
-            with BuildSketch():
-                _build_base_sketch(params, layout, subtract_text=True)
-            extrude(amount=params.plate_thickness)
+        full_through = inlay_depth >= params.plate_thickness
 
-        # Text plug: fills the holes
-        # Position at top of plate for partial inlay, or at z=0 for full thickness
+        if full_through:
+            # 2D sketch subtract — clean full-through cutout
+            with BuildPart() as base_part:
+                with BuildSketch():
+                    _build_base_sketch(params, layout, subtract_text=True)
+                extrude(amount=params.plate_thickness)
+        else:
+            # 3D boolean subtract from top — partial-depth pocket
+            with BuildPart() as base_part:
+                with BuildSketch():
+                    _build_base_sketch(params, layout, subtract_text=False)
+                extrude(amount=params.plate_thickness)
+
+                with BuildSketch(Plane.XY.offset(params.plate_thickness)):
+                    font_path = str(resolve_font(params.font))
+                    tx = _text_offset_x(params, layout)
+                    ty = _text_offset_y(params, layout)
+                    with Locations((tx, ty)):
+                        Text(
+                            params.text,
+                            layout.font_size,
+                            font_path=font_path,
+                            align=(Align.CENTER, Align.CENTER),
+                        )
+                extrude(amount=-inlay_depth, mode=Mode.SUBTRACT)
+
+        # Text plug
         text_z_offset = params.plate_thickness - inlay_depth
         text_solid = _build_text_solid(params, layout, inlay_depth)
         if text_z_offset > 0:
