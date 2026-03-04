@@ -87,9 +87,11 @@ def _print_fonts() -> None:
 @click.option("-o", "--output", default=None, help="Output file path (default: keychain.3mf)")
 @click.option("-d", "--defaults", "defaults_file", default=None, help="YAML defaults file")
 @click.option("--list-fonts", is_flag=True, help="List available fonts and exit")
+@click.option("--interactive", is_flag=True, help="Interactive mode with guided prompts")
 def main(
     text: str | None,
     list_fonts: bool,
+    interactive: bool,
     defaults_file: str | None,
     output: str | None,
     **cli_opts,
@@ -97,6 +99,12 @@ def main(
     """Generate a multi-material 3MF keychain with TEXT."""
     if list_fonts:
         _print_fonts()
+        return
+
+    if interactive:
+        from gen_keychain.interactive import run_interactive
+
+        run_interactive()
         return
 
     if not text:

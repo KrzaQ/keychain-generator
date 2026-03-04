@@ -35,11 +35,11 @@
 - [x] Sensible built-in defaults for everything except text
 - [x] `--list-fonts` flag prints available bundled fonts and exits
 
-## Phase 6: Interactive Mode
-- [ ] `make interactive` target (or `uv run gen_keychain --interactive`)
-- [ ] Guided prompts: ask for text, font (show list), style, colors, sizing
-- [ ] Live preview of parameter choices before generating
-- [ ] Option to tweak and regenerate without restarting
+## Phase 6: Interactive Mode ✓
+- [x] `--interactive` flag with `make interactive` target
+- [x] Guided prompts: text, font (numbered list), style, output path
+- [x] Tweak-and-regenerate loop with menu (change text/font/style/output, adjust geometry sub-menu, regenerate)
+- [x] Geometry sub-menu shows all numeric params with current values
 
 ## Phase 7: Polish
 - [ ] Test with various text lengths (single char, long strings, newlines)
