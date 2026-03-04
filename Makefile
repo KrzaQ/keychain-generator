@@ -42,15 +42,11 @@ fonts:
 	curl -sL "$$BASE/titanone/TitanOne-Regular.ttf" -o src/gen_keychain/fonts/TitanOne-Regular.ttf; \
 	curl -sL "$$BASE/blackopsone/BlackOpsOne-Regular.ttf" -o src/gen_keychain/fonts/BlackOpsOne-Regular.ttf; \
 	curl -sL "$$BASE/righteous/Righteous-Regular.ttf" -o src/gen_keychain/fonts/Righteous-Regular.ttf; \
+	curl -sL "$$BASE/varelaround/VarelaRound-Regular.ttf" -o src/gen_keychain/fonts/VarelaRound-Regular.ttf; \
+	curl -sL "$$BASE/kanit/Kanit-Black.ttf" -o src/gen_keychain/fonts/Kanit-Black.ttf; \
+	curl -sL "$$BASE/poppins/Poppins-Black.ttf" -o src/gen_keychain/fonts/Poppins-Black.ttf; \
+	curl -sL "$$BASE/chakrapetch/ChakraPetch-Bold.ttf" -o src/gen_keychain/fonts/ChakraPetch-Bold.ttf; \
 	curl -sL "$$BASE/cinzeldecorative/OFL.txt" -o src/gen_keychain/fonts/OFL.txt
-	@echo "Downloading variable font weights via Google Fonts API..."
-	@for pair in "Montserrat:wght@900:Montserrat-Black" "Nunito:wght@900:Nunito-Black" "Rubik:wght@900:Rubik-Black" "Lexend:wght@900:Lexend-Black" "Orbitron:wght@900:Orbitron-Black"; do \
-		family=$$(echo "$$pair" | cut -d: -f1); \
-		query=$$(echo "$$pair" | cut -d: -f2); \
-		outname=$$(echo "$$pair" | cut -d: -f3); \
-		url=$$(curl -sH "User-Agent: Mozilla/5.0" "https://fonts.googleapis.com/css2?family=$${family}:$${query}" | grep -o 'https://[^)]*\.ttf'); \
-		curl -sL "$$url" -o "src/gen_keychain/fonts/$${outname}.ttf"; \
-	done
 	@echo "Done."
 
 web:
