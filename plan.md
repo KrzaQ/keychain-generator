@@ -7,17 +7,17 @@
 - [x] Install dependencies via uv (build123d 0.10.0, lib3mf 2.5.0, pyyaml, click)
 - [x] Bundle default fonts (6 TTF, ~400KB total, all OFL)
 
-## Phase 2: Core Geometry
-- [ ] Rounded rectangle with configurable corner radius
-- [ ] Text rendering from TTF fonts → 2D polygons → extruded 3D solids
-- [ ] Auto-sizing: measure text bounding box, add border padding, determine plate size
-- [ ] Keyring hole with protruding tab/lobe on configurable edge (left/right/top)
-- [ ] Boolean operations: subtract text from base (for inlay/engraved modes)
-
-## Phase 3: Text Style Modes
-- [ ] **Flat/Inlay (default):** base with text cutout + text plug bodies, configurable depth vs full-through
-- [ ] **Raised:** text body on top of base, no booleans needed
-- [ ] **Engraved:** text subtracted from base, no second body
+## Phase 2+3: Core Geometry & Text Style Modes ✓
+- [x] Rounded rectangle with configurable corner radius
+- [x] Text rendering from TTF fonts → 2D sketch booleans → extruded solids
+- [x] Auto-sizing: measure text bounding box, add border padding, determine plate size
+- [x] Keyring hole with protruding tab/lobe on configurable edge (left/right/top)
+- [x] Boolean operations: 2D sketch subtract before extrude (cleaner than 3D booleans)
+- [x] **Flat/Inlay (default):** base with text cutout + text plug bodies, configurable depth vs full-through
+- [x] **Raised:** text body on top of base
+- [x] **Engraved:** text subtracted from base via 3D boolean, no second body
+- [x] All 6 bundled fonts verified working
+- [x] Font resolution helper (`config.resolve_font`)
 
 ## Phase 4: Multi-Material 3MF Export
 - [ ] Use lib3mf to package two bodies with distinct material IDs
