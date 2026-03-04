@@ -1,0 +1,19 @@
+[project]
+name = "gen-keychain"
+version = "0.1.0"
+description = "Multi-material 3MF keychain generator with customizable text"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "build123d>=0.8.0",
+    "lib3mf>=2.4.0",
+    "pyyaml>=6.0",
+    "click>=8.0",
+]
+
+[project.scripts]
+gen-keychain = "gen_keychain.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11.0"]
+build-backend = "uv_build"

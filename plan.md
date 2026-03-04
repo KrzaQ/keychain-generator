@@ -1,12 +1,11 @@
 # gen_keychain — Implementation Plan
 
-## Phase 1: Project Setup
-- [ ] Set up Python project structure (pyproject.toml, src layout, uv)
-- [ ] Makefile with common targets (run, interactive, etc.)
-- [ ] Evaluate and choose between CadQuery and build123d
-- [ ] Install dependencies via uv (cadquery/build123d, lib3mf)
-- [ ] Bundle default fonts (Cinzel Decorative + 2-3 gothic/medieval fonts)
-- [ ] Verify font licensing (all must be OFL)
+## Phase 1: Project Setup ✓
+- [x] Set up Python project structure (pyproject.toml, src layout, uv)
+- [x] Makefile with common targets (run, interactive, etc.)
+- [x] Evaluate and choose between CadQuery and build123d → **build123d**
+- [x] Install dependencies via uv (build123d 0.10.0, lib3mf 2.5.0, pyyaml, click)
+- [x] Bundle default fonts (6 TTF, ~400KB total, all OFL)
 
 ## Phase 2: Core Geometry
 - [ ] Rounded rectangle with configurable corner radius
@@ -51,10 +50,7 @@
 - [ ] README with usage examples
 - [ ] Consider: preview mode (render PNG of the keychain)
 
-## Open Questions
-- CadQuery vs build123d — need to evaluate which handles text-to-mesh better
-  and has better lib3mf interop
-- Exact font bundle — need to verify which medieval fonts are available on
-  Google Fonts with OFL license
-- Whether lib3mf Python bindings are mature enough or if we need to write
-  the 3MF XML directly (it's just a zip with XML)
+## Resolved Questions
+- CadQuery vs build123d → **build123d** (better TTF text support, modern API, RectangleRounded primitive)
+- Font bundle → 6 OFL fonts: Cinzel Decorative (Regular+Bold), MedievalSharp, Pirata One, UnifrakturCook, Germania One
+- lib3mf Python bindings → **mature** (v2.5.0, pip-installable, multi-material support via BaseMaterialGroup)

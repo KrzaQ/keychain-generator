@@ -1,0 +1,10 @@
+# Default parameters for gen_keychain
+font: CinzelDecorative-Regular
+style: inlay
+plate_thickness: 3.0
+border_x: 4.0
+border_y: 3.0
+corner_radius_fraction: 0.25
+hole_edge: left
+hole_diameter: 5.0
+inlay_depth: null  # null means full thickness
