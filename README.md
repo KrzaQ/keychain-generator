@@ -39,12 +39,12 @@ make web-install && make web-build && make web
 | `--font-size` | auto | Font size in mm |
 | `--style` | inlay | Text style: `inlay`, `raised`, `engraved` |
 | `--plate-thickness` | 3.0 | Base plate thickness in mm |
-| `--border-x` | 4.0 | Horizontal border padding in mm |
-| `--border-y` | 3.0 | Vertical border padding in mm |
+| `--border-x` | 4.8 | Horizontal border padding in mm |
+| `--border-y` | 3.6 | Vertical border padding in mm |
 | `--corner-radius` | 0.25 | Corner radius as fraction of shorter side (0–0.5) |
 | `--hole-edge` | left | Keyring hole position: `left`, `right`, `top` |
 | `--hole-diameter` | 5.0 | Keyring hole diameter in mm |
-| `--inlay-depth` | full | Inlay depth in mm (full plate thickness if omitted) |
+| `--inlay-depth` | 1.0 | Inlay depth in mm (full plate thickness if omitted) |
 | `-o, --output` | keychain.3mf | Output file path (.3mf or .stl) |
 | `-d, --defaults` | — | YAML file with default parameter values |
 | `--interactive` | — | Launch interactive TUI mode |

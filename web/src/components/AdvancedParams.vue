@@ -44,7 +44,7 @@
         <input
           type="number" step="0.5" min="0"
           :value="store.borderX"
-          @input="store.borderX = parseNum($event) ?? 4.0"
+          @input="store.borderX = parseNum($event) ?? 4.8"
           class="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm"
         />
       </div>
@@ -55,7 +55,7 @@
         <input
           type="number" step="0.5" min="0"
           :value="store.borderY"
-          @input="store.borderY = parseNum($event) ?? 3.0"
+          @input="store.borderY = parseNum($event) ?? 3.6"
           class="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm"
         />
       </div>
@@ -131,7 +131,7 @@ function parseNum(event) {
 
 function toggleAuto(field) {
   if (store[field] == null) {
-    store[field] = field === 'fontSize' ? 10.0 : store.plateThickness
+    store[field] = field === 'fontSize' ? 12.0 : store.plateThickness
   } else {
     store[field] = null
   }

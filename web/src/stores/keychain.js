@@ -14,12 +14,12 @@ export const useKeychainStore = defineStore('keychain', () => {
   // Geometry params (defaults match Python KeychainParams)
   const fontSize = ref(null)
   const plateThickness = ref(3.0)
-  const borderX = ref(4.0)
-  const borderY = ref(3.0)
+  const borderX = ref(4.8)
+  const borderY = ref(3.6)
   const cornerRadiusFraction = ref(0.25)
   const holeEdge = ref('left')
   const holeDiameter = ref(5.0)
-  const inlayDepth = ref(null)
+  const inlayDepth = ref(1.0)
 
   // UI state
   const generating = ref(false)

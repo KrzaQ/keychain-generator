@@ -26,7 +26,7 @@ from gen_keychain.config import resolve_font
 HOLE_WALL_THICKNESS = 2.0
 
 # Default font size when auto-sizing
-DEFAULT_FONT_SIZE = 10.0
+DEFAULT_FONT_SIZE = 12.0
 
 # Raised text height
 RAISED_HEIGHT = 0.8
@@ -41,12 +41,12 @@ class KeychainParams:
     font_size: float | None = None  # None = auto (DEFAULT_FONT_SIZE)
     style: str = "inlay"  # inlay | raised | engraved
     plate_thickness: float = 3.0
-    border_x: float = 4.0
-    border_y: float = 3.0
+    border_x: float = 4.8
+    border_y: float = 3.6
     corner_radius_fraction: float = 0.25
     hole_edge: str = "left"  # left | right | top
     hole_diameter: float = 5.0
-    inlay_depth: float | None = None  # None = full thickness
+    inlay_depth: float | None = 1.0  # None = full thickness
 
 
 @dataclass

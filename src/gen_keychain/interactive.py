@@ -25,8 +25,8 @@ _GEOMETRY_PARAMS = [
 ]
 
 
-def _display_val(val) -> str:
-    return "auto" if val is None else str(val)
+def _display_val(val, label="auto") -> str:
+    return label if val is None else str(val)
 
 
 def _generate(params: KeychainParams, output: str) -> None:
@@ -40,7 +40,7 @@ def _prompt_geometry(params: KeychainParams) -> KeychainParams:
     d = dataclasses.asdict(params)
     while True:
         choices = [
-            f"{label}: {_display_val(d[key])}"
+            f"{label}: {_display_val(d[key], 'full' if key == 'inlay_depth' else 'auto')}"
             for key, label, _, _ in _GEOMETRY_PARAMS
         ] + ["Back"]
 
@@ -60,11 +60,11 @@ def _prompt_geometry(params: KeychainParams) -> KeychainParams:
                 d[key] = val
         else:
             raw = questionary.text(
-                f"{label}:", default=_display_val(d[key])
+                f"{label}:", default=_display_val(d[key], "full" if key == "inlay_depth" else "auto")
             ).ask()
             if raw is None:
                 continue
-            if nullable and raw in ("", "auto"):
+            if nullable and raw in ("", "auto", "full"):
                 d[key] = None
             else:
                 try:

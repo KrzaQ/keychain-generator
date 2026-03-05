@@ -83,7 +83,8 @@ def _print_fonts() -> None:
     help="Keyring hole position",
 )
 @click.option("--hole-diameter", type=float, default=None, help="Keyring hole diameter (mm)")
-@click.option("--inlay-depth", type=float, default=None, help="Inlay depth (mm, full if omitted)")
+@click.option("--inlay-depth", type=float, default=None, help="Inlay depth (mm, default: 1.0)")
+@click.option("--full-inlay", is_flag=True, help="Full-thickness inlay (overrides --inlay-depth)")
 @click.option("-o", "--output", default=None, help="Output file path (default: keychain.3mf)")
 @click.option("-d", "--defaults", "defaults_file", default=None, help="YAML defaults file")
 @click.option("--list-fonts", is_flag=True, help="List available fonts and exit")
@@ -100,6 +101,7 @@ def main(
     port: int,
     defaults_file: str | None,
     output: str | None,
+    full_inlay: bool,
     **cli_opts,
 ) -> None:
     """Generate a multi-material 3MF keychain with TEXT."""
@@ -130,6 +132,8 @@ def main(
     output = output or "keychain.3mf"
 
     params = _build_params(text, cli_opts, defaults_file)
+    if full_inlay:
+        params = dataclasses.replace(params, inlay_depth=None)
     result = build_keychain(params)
     export_keychain(result, output)
     click.echo(f"Wrote {output}")
